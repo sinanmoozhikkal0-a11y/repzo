@@ -1,0 +1,269 @@
+/* Second.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  font-family: "Inter", sans-serif;
+}
+
+/* SECTION */
+
+.second-section {
+  width: 100%;
+
+  padding: 0 0 100px;
+
+  background: var(--background);
+}
+
+/* CONTAINER */
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+
+  padding: 0 40px;
+}
+
+/* GRID */
+
+.second-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 24px;
+}
+
+/* CARD */
+
+.second-card {
+  position: relative;
+
+  height: 460px;
+
+  border-radius: 28px;
+
+  overflow: hidden;
+
+  background: var(--surface);
+
+  cursor: pointer;
+}
+
+/* IMAGE */
+
+.second-card img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: 0.6s ease;
+}
+
+.second-card:hover img {
+  transform: scale(1.08);
+}
+
+/* OVERLAY */
+
+.second-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0,0,0,0.96),
+      rgba(0,0,0,0.18)
+    );
+}
+
+/* CONTENT */
+
+.second-content {
+  position: absolute;
+
+  left: 40px;
+  bottom: 40px;
+
+  z-index: 2;
+
+  max-width: 460px;
+}
+
+/* TAG */
+
+.second-tag {
+  display: inline-block;
+
+  color: var(--secondary);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 16px;
+}
+
+/* TITLE */
+
+.second-content h2 {
+  color: white;
+
+  font-size: 54px;
+  font-weight: 800;
+
+  line-height: 1;
+
+  margin-bottom: 18px;
+}
+
+/* TEXT */
+
+.second-content p {
+  color: rgba(255,255,255,0.76);
+
+  font-size: 15px;
+  line-height: 1.8;
+
+  margin-bottom: 24px;
+}
+
+/* BUTTON */
+
+.second-content button {
+  border: none;
+
+  background: transparent;
+
+  color: var(--primary);
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  position: relative;
+
+  transition: 0.3s ease;
+}
+
+.second-content button::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -6px;
+
+  width: 100%;
+  height: 2px;
+
+  background: var(--primary);
+}
+
+.second-content button:hover {
+  opacity: 0.8;
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+@media(max-width: 992px) {
+
+  .second-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .second-card {
+    height: 420px;
+  }
+
+  .second-content h2 {
+    font-size: 42px;
+  }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width: 768px) {
+
+  .second-section {
+    padding-bottom: 80px;
+  }
+
+  .container {
+    padding: 0 22px;
+  }
+
+  .second-card {
+    height: 340px;
+
+    border-radius: 24px;
+  }
+
+  .second-content {
+    left: 24px;
+    bottom: 24px;
+  }
+
+  .second-content h2 {
+    font-size: 34px;
+  }
+
+  .second-content p {
+    font-size: 14px;
+
+    line-height: 1.7;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width: 480px) {
+
+  .second-card {
+    height: 300px;
+  }
+
+  .second-content h2 {
+    font-size: 28px;
+  }
+
+  .second-tag {
+    font-size: 11px;
+
+    letter-spacing: 2px;
+  }
+}
+
+/* ========================= */
+/* SCROLL REVEAL             */
+/* ========================= */
+
+.second-section .second-card { opacity: 0; }
+
+/* Card 1 — sweeps in from left */
+.second-section.is-visible .second-card:nth-child(1) {
+  animation: revealFadeLeft 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+}
+
+/* Card 2 — sweeps in from right */
+.second-section.is-visible .second-card:nth-child(2) {
+  animation: revealFadeRight 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}

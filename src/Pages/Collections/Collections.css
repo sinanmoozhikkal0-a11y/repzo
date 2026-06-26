@@ -1,0 +1,341 @@
+/* ==========================================================================
+   COLLECTIONS PAGE CSS
+   ========================================================================== */
+
+.collections-page {
+  background: var(--background);
+  color: #ffffff;
+  padding-bottom: 100px;
+}
+
+.collections-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ==========================================================================
+   HERO BANNER
+   ========================================================================== */
+.collections-hero {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  min-height: 500px;
+  background: url("https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=2070")
+    center center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.collections-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+}
+
+.collections-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 180px;
+  background: linear-gradient(to bottom, transparent, var(--background));
+  z-index: 1;
+}
+
+.collections-hero-container {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  text-align: center;
+  padding: 0 40px;
+}
+
+.collections-hero .hero-tag {
+  display: inline-block;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.collections-hero .hero-title {
+  font-size: 5rem;
+  line-height: 1.05;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 25px;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.collections-hero .hero-description {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   COLLECTIONS GRID
+   ========================================================================== */
+.collections-grid-section {
+  padding: 60px 0;
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+/* Card */
+.collection-card {
+  position: relative;
+  height: 520px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collection-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* Image wrapper */
+.collection-image-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.collection-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collection-card:hover .collection-image-wrapper img {
+  transform: scale(1.06);
+}
+
+.collection-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.65) 45%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+}
+
+/* Card Tag Badge */
+.collection-card-tag {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  background: var(--primary);
+  color: #000000;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  z-index: 3;
+}
+
+/* Card Content details */
+.collection-card-content {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 40px;
+  z-index: 2;
+  max-width: 480px;
+}
+
+.collection-card-subtitle {
+  display: inline-block;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.collection-card-content h2 {
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.collection-card-content p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+/* Collection round button */
+.collection-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 32px;
+  background: var(--primary);
+  color: #000000;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 50px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.collection-btn:hover {
+  background: #ffffff;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVENESS)
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .collections-hero .hero-title {
+    font-size: 4rem;
+  }
+
+  .collection-card-content h2 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 992px) {
+  .collections-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .collections-hero {
+    height: 50vh;
+    min-height: 400px;
+  }
+
+  .collection-card {
+    height: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .collections-container {
+    padding: 0 22px;
+  }
+
+  .collections-hero .hero-title {
+    font-size: 3rem;
+  }
+
+  .collections-hero .hero-description {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .collection-card-content {
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+  }
+
+  .collection-card-content h2 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .collections-hero .hero-title {
+    font-size: 2.4rem;
+  }
+
+  .collection-card {
+    height: 420px;
+  }
+
+  .collection-card-content h2 {
+    font-size: 24px;
+  }
+
+  .collection-card-content p {
+    font-size: 13px;
+    margin-bottom: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .collection-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ========================= */
+/* HERO LOAD ANIMATIONS      */
+/* ========================= */
+
+.collections-hero .hero-tag {
+  animation: heroSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.collections-hero .hero-title {
+  animation: heroSlideUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+}
+
+.collections-hero .hero-description {
+  animation: heroSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+}
+
+/* ========================= */
+/* SCROLL REVEAL — GRID      */
+/* ========================= */
+
+/* Hide cards before section enters viewport */
+.collections-grid-section .collection-card { opacity: 0; }
+
+/* After reveal, restore hover-friendly transition (no "all") */
+.collections-grid-section.is-visible .collection-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.collections-grid-section.is-visible .collection-card:nth-child(1) { animation: revealFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
+.collections-grid-section.is-visible .collection-card:nth-child(2) { animation: revealFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
+.collections-grid-section.is-visible .collection-card:nth-child(3) { animation: revealFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+.collections-grid-section.is-visible .collection-card:nth-child(4) { animation: revealFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both; }

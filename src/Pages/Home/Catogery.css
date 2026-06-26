@@ -1,0 +1,269 @@
+/* Catogery.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--background);
+}
+
+/* SECTION */
+
+.catogery-section {
+  width: 100%;
+
+  padding: 100px 0;
+
+  background: var(--background);
+}
+
+/* CONTAINER */
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+
+  padding: 0 40px;
+}
+
+/* TOP */
+
+.category-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  margin-bottom: 60px;
+}
+
+/* MINI TITLE */
+
+.mini-title {
+  display: inline-block;
+
+  color: var(--secondary);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 14px;
+}
+
+/* TITLE */
+
+.section-title {
+  color: white;
+
+  font-size: 56px;
+  font-weight: 800;
+
+  line-height: 1;
+}
+
+/* BUTTON */
+
+.browse-btn {
+  height: 54px;
+
+  padding: 0 28px;
+
+  border-radius: 50px;
+
+  border: 1px solid rgba(255,255,255,0.14);
+
+  background: transparent;
+
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.browse-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: var(--primary);
+
+  color: #000000;
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+  border-color: var(--primary);
+}
+
+/* GRID */
+
+.category-grid {
+  display: grid;
+
+  grid-template-columns: repeat(6, 1fr);
+
+  gap: 20px;
+}
+
+/* CARD */
+
+.catogery-card {
+  position: relative;
+
+  height: 300px;
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  background: var(--surface);
+
+  cursor: pointer;
+}
+
+/* IMAGE */
+
+.catogery-card img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: 0.5s ease;
+}
+
+.catogery-card:hover img {
+  transform: scale(1.08);
+}
+
+/* OVERLAY */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0,0,0,0.95),
+      rgba(0,0,0,0.15)
+    );
+}
+
+/* CONTENT */
+
+.card-content {
+  position: absolute;
+
+  left: 20px;
+  bottom: 20px;
+
+  z-index: 2;
+}
+
+.card-content h3 {
+  color: white;
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ========================= */
+/* LAPTOP */
+/* ========================= */
+
+@media(max-width: 1200px) {
+
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+@media(max-width: 768px) {
+
+  .catogery-section {
+    padding: 80px 0;
+  }
+
+  .container {
+    padding: 0 22px;
+  }
+
+  .category-top {
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin-bottom: 40px;
+  }
+
+  .section-title {
+    font-size: 38px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 16px;
+  }
+
+  .catogery-card {
+    height: 240px;
+  }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width: 480px) {
+
+  .section-title {
+    font-size: 30px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catogery-card {
+    height: 260px;
+  }
+
+  .browse-btn {
+    width: 100%;
+  }
+}
+
+/* ========================= */
+/* SCROLL REVEAL             */
+/* ========================= */
+
+/* Hide elements before section enters viewport */
+.catogery-section .category-top { opacity: 0; }
+.catogery-section .catogery-card { opacity: 0; }
+
+/* Section header reveals first */
+.catogery-section.is-visible .category-top {
+  animation: revealFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+}
+
+/* Cards stagger in */
+.catogery-section.is-visible .catogery-card:nth-child(1) { animation: revealFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.07s both; }
+.catogery-section.is-visible .catogery-card:nth-child(2) { animation: revealFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.catogery-section.is-visible .catogery-card:nth-child(3) { animation: revealFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.23s both; }
+.catogery-section.is-visible .catogery-card:nth-child(4) { animation: revealFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.31s both; }
+.catogery-section.is-visible .catogery-card:nth-child(5) { animation: revealFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.39s both; }
+.catogery-section.is-visible .catogery-card:nth-child(6) { animation: revealFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.47s both; }

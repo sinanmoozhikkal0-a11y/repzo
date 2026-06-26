@@ -1,0 +1,370 @@
+/* Products.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  background: var(--background);
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* SECTION */
+
+.gym-section{
+  width: 100%;
+  background: var(--background);
+  padding: 100px 0;
+}
+
+/* CONTAINER FIX */
+
+.gym-container{
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* TOP */
+
+.gym-top{
+  width: 100%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  margin-bottom: 60px;
+}
+
+/* MINI TITLE */
+
+.gym-mini-title{
+  display: inline-block;
+
+  color: var(--secondary);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 14px;
+}
+
+/* HEADING */
+
+.gym-heading{
+  color: white;
+
+  font-size: 56px;
+  font-weight: 800;
+
+  line-height: 1;
+}
+
+/* BUTTON */
+
+.gym-btn{
+  height: 54px;
+
+  padding: 0 28px;
+
+  border-radius: 50px;
+
+  border: 1px solid rgba(255,255,255,0.14);
+
+  background: transparent;
+
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gym-btn:hover{
+  transform: translateY(-3px) scale(1.05);
+  background: var(--primary);
+  color: black;
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+  border-color: var(--primary);
+}
+
+/* GRID */
+
+.gym-grid{
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 20px;
+}
+
+/* CARD */
+
+.gym-card{
+  position: relative;
+
+  width: 100%;
+  height: 620px;
+
+  overflow: hidden;
+
+  border-radius: 28px;
+
+  background-size: cover;
+  background-position: center;
+
+  cursor: pointer;
+
+  transition: 0.5s ease;
+}
+
+/* IMAGE SCALE */
+
+.gym-card::before{
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: inherit;
+
+  background-size: cover;
+  background-position: center;
+
+  transition: 0.6s ease;
+}
+
+.gym-card:hover::before{
+  transform: scale(1.08);
+}
+
+/* OVERLAY */
+
+.overlay{
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0,0,0,0.96),
+      rgba(0,0,0,0.18)
+    );
+}
+
+/* CONTENT */
+
+.gym-content{
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  padding: 34px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* CATEGORY */
+
+.title-box span{
+  display: inline-block;
+
+  color: rgba(255,255,255,0.72);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 12px;
+}
+
+/* TITLE */
+
+.title-box h2{
+  color: white;
+
+  font-size: 42px;
+  font-weight: 800;
+
+  line-height: 1;
+
+  margin-bottom: 18px;
+}
+
+/* DESCRIPTION */
+
+.hidden-box p{
+  max-width: 260px;
+
+  color: rgba(255,255,255,0.76);
+
+  font-size: 15px;
+  line-height: 1.7;
+
+  margin-bottom: 20px;
+}
+
+/* BUTTON */
+
+.hidden-box button{
+  border: none;
+
+  background: transparent;
+
+  color: var(--primary);
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  position: relative;
+}
+
+/* UNDERLINE */
+
+.hidden-box button::after{
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -6px;
+
+  width: 100%;
+  height: 2px;
+
+  background: var(--primary);
+}
+
+/* ========================= */
+/* LARGE TABLET */
+/* ========================= */
+
+@media(max-width: 1200px){
+
+  .gym-grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gym-heading{
+    font-size: 44px;
+  }
+
+  .title-box h2{
+    font-size: 34px;
+  }
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+@media(max-width: 768px){
+
+  .gym-section{
+    padding: 80px 0;
+  }
+
+  .gym-container{
+    padding: 0 22px;
+  }
+
+  .gym-top{
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin-bottom: 40px;
+  }
+
+  .gym-heading{
+    font-size: 34px;
+  }
+
+  .gym-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .gym-card{
+    height: 360px;
+
+    border-radius: 24px;
+  }
+
+  .gym-content{
+    padding: 24px;
+  }
+
+  .title-box h2{
+    font-size: 30px;
+  }
+
+  .hidden-box p{
+    font-size: 14px;
+  }
+
+  .gym-btn{
+    width: 100%;
+  }
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width: 480px){
+
+  .gym-heading{
+    font-size: 28px;
+  }
+
+  .gym-card{
+    height: 320px;
+  }
+
+  .title-box h2{
+    font-size: 26px;
+  }
+
+  .gym-mini-title{
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+}
+
+/* ========================= */
+/* SCROLL REVEAL             */
+/* ========================= */
+
+.gym-section .gym-top  { opacity: 0; }
+.gym-section .gym-card { opacity: 0; }
+
+.gym-section.is-visible .gym-top {
+  animation: revealFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+}
+
+/* Cards scale + rise in sequence */
+.gym-section.is-visible .gym-card:nth-child(1) { animation: revealScaleIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.07s both; }
+.gym-section.is-visible .gym-card:nth-child(2) { animation: revealScaleIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+.gym-section.is-visible .gym-card:nth-child(3) { animation: revealScaleIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.29s both; }
+.gym-section.is-visible .gym-card:nth-child(4) { animation: revealScaleIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both; }

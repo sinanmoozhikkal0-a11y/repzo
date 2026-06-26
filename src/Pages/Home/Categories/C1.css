@@ -1,0 +1,300 @@
+/* =========================
+   C1 HERO SECTION
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.c1 {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  min-height: 720px;
+
+  background: url("/assets/supplements_hero_bg.png")
+    center center/cover no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+/* Dark Premium Overlay */
+
+.c1-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+}
+
+/* Bottom Fade */
+
+.c1::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 220px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--background)
+  );
+  z-index: 1;
+}
+
+/* Main Container */
+
+.c1-container {
+  width: 100%;
+  max-width: 800px;
+
+  margin: auto;
+
+  padding: 0 40px;
+
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* Content */
+
+.c1-content {
+  margin: 0 auto;
+}
+
+/* Subtitle */
+
+.c1-tag {
+  display: inline-block;
+
+  color: var(--secondary);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 4px;
+
+  margin-bottom: 20px;
+
+  text-transform: uppercase;
+}
+
+/* Heading */
+
+.c1-title {
+  font-size: 5.5rem;
+  line-height: 1.05;
+
+  font-weight: 800;
+
+  color: #ffffff;
+
+  margin-bottom: 25px;
+
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Description */
+
+.c1-description {
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: 17px;
+  line-height: 1.8;
+
+  max-width: 600px;
+
+  margin: 0 auto 40px auto;
+}
+
+/* Buttons */
+
+.c1-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* Primary Button */
+
+.primary-btn {
+  height: 54px;
+
+  padding: 0 32px;
+
+  border: none;
+  border-radius: 50px;
+
+  background: var(--primary);
+
+  color: #000000;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+
+  box-shadow: 0 12px 30px rgba(255, 255, 255, 0.15);
+}
+
+/* Secondary Button */
+
+.secondary-btn {
+  height: 54px;
+
+  padding: 0 32px;
+
+  border-radius: 50px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  background: rgba(255, 255, 255, 0.05);
+
+  backdrop-filter: blur(10px);
+
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.secondary-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Floating Stats */
+
+.c1-stats {
+  display: flex;
+  gap: 50px;
+
+  margin-top: 60px;
+}
+
+.stat h2 {
+  color: #fff;
+
+  font-size: 2rem;
+  font-weight: 800;
+
+  margin-bottom: 6px;
+}
+
+.stat span {
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 14px;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 992px) {
+  .c1-container {
+    padding: 0 50px;
+  }
+
+  .c1-title {
+    font-size: 4.5rem;
+  }
+
+  .c1-stats {
+    gap: 30px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .c1 {
+    height: 75vh;
+    min-height: 650px;
+  }
+
+  .c1-container {
+    padding: 0 22px;
+  }
+
+  .c1-content {
+    max-width: 100%;
+  }
+
+  .c1-title {
+    font-size: 3.2rem;
+  }
+
+  .c1-description {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .c1-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+  }
+
+  .c1-stats {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .stat h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ========================= */
+/* C1 HERO LOAD ANIMATIONS   */
+/* ========================= */
+
+.c1-tag {
+  animation: heroSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.c1-title {
+  animation: heroSlideUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+}
+
+.c1-description {
+  animation: heroSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+}
+
+.c1-buttons {
+  animation: heroSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.85s both;
+}
